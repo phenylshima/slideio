@@ -8,7 +8,7 @@
 #include "slideio/imagetools/smalltiffwrapper.hpp"
 #include "slideio/imagetools/fiwrapper.hpp"
 #include "slideio/core/tools/tools.hpp"
-#include "slideio/imagetools/SmallImage.hpp"
+#include "slideio/imagetools/smallimage.hpp"
 #include "slideio/base/log.hpp"
 #include <FreeImage.h>
 #include <numeric>
@@ -30,7 +30,7 @@ namespace
             fiFormat = FreeImage_GetFIFFromFilenameU(wsPath.c_str());
         }
 #else
-        if (readOnly && !std::filesystem::exists(filePath)) {
+        if (!std::filesystem::exists(filePath)) {
             RAISE_RUNTIME_ERROR << "FIWrapper: File " << filePath << " does not exist";
         }
         fiFormat = FreeImage_GetFileType(filePath.c_str(), 0);
